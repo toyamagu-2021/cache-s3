@@ -3,7 +3,9 @@ bucket_name                = "toyamagu-gha-cache-202957155516"
 github_repository          = "toyamagu-2021/cache-s3"
 github_repository_id       = "1275918958"
 github_owner_id            = "83329336"
-oidc_use_immutable_subject = true
+# Created 2026-06-21, before GitHub immutable OIDC subjects.
+# sub is repo:toyamagu-2021/cache-s3:environment:aws-e2e.
+oidc_use_immutable_subject = false
 github_environment         = "aws-e2e"
 allowed_ref                = "refs/heads/main"
 # Empty. This repo has no release-please branch.
