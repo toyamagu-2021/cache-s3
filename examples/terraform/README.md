@@ -43,7 +43,8 @@ EOF
 
 gh api --method POST \
   repos/toyamagu-2021/cache-s3/environments/aws-e2e/deployment-branch-policies \
-  -f name=main
+  -f name=main \
+  -f type=branch
 ```
 
 ## Set the variables
