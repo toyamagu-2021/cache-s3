@@ -11,27 +11,9 @@ the code this fork builds on.
 > [!NOTE]
 > Relevant for maintainers with write access only.
 
-1. Switch to a new branch from `main`.
-1. Run `pnpm test` to ensure all tests are passing.
-1. Update the version in [`package.json`](package.json).
-1. Run `pnpm build` to update the compiled files in `dist/`.
-1. Update this [`RELEASES.md`](RELEASES.md) with the new version and changes in the `## Changelog` section.
-1. Run `licensed cache` to update the license report.
-1. Run `licensed status` and resolve any warnings by updating the [`.licensed.yml`](.licensed.yml) file with the exceptions.
-1. Commit your changes, push the branch, open a pull request against `main`, and merge it.
-1. Draft a new release at https://github.com/toyamagu-2021/cache-s3/releases using the same
-   version number used in `package.json`.
-    1. Create the tag from `main`.
-    1. Write the release notes to match the changes in `RELEASES.md`.
-    1. Toggle the set as the latest release option.
-    1. Publish the release.
-1. Move the major tag so that `@v<major>` resolves to the new release:
+A push to `main` runs release-please. It opens a release pull request when a `feat` or `fix` commit is waiting. Merging that pull request tags `vX.Y.Z`, updates `CHANGELOG.md` and `package.json`, and moves the floating tag `v<major>` to that release.
 
-    ```bash
-    git fetch origin --tags
-    git tag -f v6 v6.0.0
-    git push -f origin v6
-    ```
+Do not hand-edit the version in `package.json` or draft the GitHub release. Notes for 6.3.0 and earlier stay in the changelog below. Later notes are in `CHANGELOG.md`.
 
 ## Changelog
 
