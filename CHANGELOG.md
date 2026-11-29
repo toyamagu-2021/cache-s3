@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.3.2](https://github.com/toyamagu-2021/cache-s3/compare/v6.3.1...v6.3.2) (2026-11-29)
+
+
+### Miscellaneous Chores
+
+* trigger test release ([2e15e9a](https://github.com/toyamagu-2021/cache-s3/commit/2e15e9a61cbbcbc08213a659b37fc149eaf1683f))
+
 ## [6.3.1](https://github.com/toyamagu-2021/cache-s3/compare/v6.3.0...v6.3.1) (2026-11-29)
 
 
