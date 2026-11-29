@@ -94,3 +94,11 @@ typings/
 
 # Text editor files
 .vscode/
+
+# examples/terraform local state and inputs
+examples/terraform/.terraform/
+examples/terraform/backend.s3.hcl
+examples/terraform/terraform.tfvars
+examples/terraform/override.tf
+examples/terraform/*.tfstate
+examples/terraform/*.tfstate.*

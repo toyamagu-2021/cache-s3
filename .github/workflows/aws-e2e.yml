@@ -1,0 +1,123 @@
+# Opt-in AWS check. Not a required check. This workflow does not run on pull_request.
+name: AWS e2e
+
+on:
+  workflow_dispatch:
+  # Ordinary main pushes must not call AWS.
+  # push:
+  #   branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aws-e2e
+  cancel-in-progress: false
+
+jobs:
+  save:
+    if: ${{ vars.AWS_E2E_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: aws-e2e
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      CACHE_S3_BUCKET: ${{ vars.CACHE_S3_BUCKET }}
+      CACHE_S3_PREFIX: e2e/${{ github.run_id }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: gha-cache-s3-${{ github.run_id }}-save
+          role-duration-seconds: 900
+      - name: Write cache file
+        run: |
+          mkdir -p cache-dir
+          printf '%s' alpha > cache-dir/file.txt
+      - name: Save cache
+        uses: ./save
+        with:
+          key: aws-e2e
+          path: cache-dir
+      - name: Overwrite cache file
+        run: printf '%s' beta > cache-dir/file.txt
+      - name: Save cache again
+        uses: ./save
+        with:
+          key: aws-e2e
+          path: cache-dir
+
+  restore:
+    needs: save
+    if: ${{ vars.AWS_E2E_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: aws-e2e
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      CACHE_S3_BUCKET: ${{ vars.CACHE_S3_BUCKET }}
+      CACHE_S3_PREFIX: e2e/${{ github.run_id }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: gha-cache-s3-${{ github.run_id }}-restore
+          role-duration-seconds: 900
+      - name: Restore cache
+        id: restore
+        uses: ./restore
+        with:
+          key: aws-e2e
+          path: cache-dir
+          fail-on-cache-miss: true
+      - name: Check restored file
+        run: |
+          if [ "${{ steps.restore.outputs.cache-hit }}" != "true" ]; then
+            echo "cache-hit is not true" >&2
+            exit 1
+          fi
+          if [ "$(cat cache-dir/file.txt)" != "alpha" ]; then
+            echo "restored cache-dir/file.txt is not alpha" >&2
+            exit 1
+          fi
+
+  cleanup:
+    needs: [save, restore]
+    if: ${{ always() && vars.AWS_E2E_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: aws-e2e
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      CACHE_S3_BUCKET: ${{ vars.CACHE_S3_BUCKET }}
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: gha-cache-s3-${{ github.run_id }}-cleanup
+          role-duration-seconds: 900
+      - name: Delete this run prefix
+        run: aws s3 rm "s3://$CACHE_S3_BUCKET/e2e/$GITHUB_RUN_ID/" --recursive

@@ -1,0 +1,8 @@
+# Copy to backend.s3.hcl (gitignored). The state bucket already exists.
+# It is not the cache bucket.
+
+bucket       = "toyamagu-tfstate-202957155516"
+key          = "cache-s3/terraform.tfstate"
+region       = "ap-northeast-1"
+use_lockfile = true
+encrypt      = true
