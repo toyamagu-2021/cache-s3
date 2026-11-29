@@ -81,6 +81,10 @@ The compression method is part of the cache version, so installing `zstd` on a r
 previously had only `gzip` invalidates every existing entry for that runner. GitHub's own cache
 service behaves the same way.
 
+## AWS end-to-end check
+
+An opt-in check saves a cache and restores it from real S3. The steps are in the [Terraform example](examples/terraform/README.md).
+
 ## Usage
 
 ```yaml
