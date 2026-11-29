@@ -29,7 +29,7 @@ terraform apply
 
 ## Create the environment
 
-Create Environment `aws-e2e` with deployment branch `main` only and no required reviewers.
+Create Environment `aws-e2e` with deployment branches `main` and `release-please--branches--main--components--cache`, and no required reviewers.
 
 ```bash
 gh api --method PUT repos/toyamagu-2021/cache-s3/environments/aws-e2e --input - <<'EOF'
@@ -44,6 +44,11 @@ EOF
 gh api --method POST \
   repos/toyamagu-2021/cache-s3/environments/aws-e2e/deployment-branch-policies \
   -f name=main \
+  -f type=branch
+
+gh api --method POST \
+  repos/toyamagu-2021/cache-s3/environments/aws-e2e/deployment-branch-policies \
+  -f name=release-please--branches--main--components--cache \
   -f type=branch
 ```
 
@@ -73,4 +78,8 @@ gh workflow run aws-e2e.yml --ref main
 
 A green run shows that restored `cache-dir/file.txt` is `alpha`, and the run prefix is deleted.
 
-A push to `main` does not run this workflow.
+A push to `main` can assume the role, but that trigger stays commented so ordinary `main` pushes do not call AWS.
+
+The workflow also runs on a push to `release-please--branches--main--components--cache`. release-please pushes that branch to open or update a release pull request, and the check is attached to that commit. Both `main` and `release-please--branches--main--components--cache` must be listed in the `aws-e2e` deployment branch policy, and `extra_allowed_refs` must include `refs/heads/release-please--branches--main--components--cache`. Run `terraform apply` after updating `extra_allowed_refs` so the IAM role trust policy allows that ref.
+
+Pull requests still cannot assume the role: their OIDC `ref` is `refs/pull/<n>/merge`, which is not an allowed ref, and the workflow has no `pull_request` trigger.

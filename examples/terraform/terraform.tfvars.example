@@ -8,8 +8,8 @@ github_owner_id            = "83329336"
 oidc_use_immutable_subject = false
 github_environment         = "aws-e2e"
 allowed_ref                = "refs/heads/main"
-# Empty. This repo has no release-please branch.
-extra_allowed_refs         = []
+# Exact ref for the release-please branch. A pull_request ref does not match.
+extra_allowed_refs         = ["refs/heads/release-please--branches--main--components--cache"]
 create_oidc_provider       = false
 existing_oidc_provider_arn = "arn:aws:iam::202957155516:oidc-provider/token.actions.githubusercontent.com"
 object_prefix              = "e2e"
