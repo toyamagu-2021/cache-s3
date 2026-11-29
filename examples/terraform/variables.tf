@@ -85,7 +85,7 @@ variable "allowed_ref" {
 
 variable "extra_allowed_refs" {
   type        = list(string)
-  description = "Additional exact refs that may assume the role. Leave empty. This repo has no release-please branch."
+  description = "Additional exact refs that may assume the role. Use the release-please branch so its push can run AWS e2e. pull_request refs (refs/pull/<n>/merge) do not match."
   default     = []
 
   validation {
