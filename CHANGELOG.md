@@ -1,3 +1,12 @@
 # Changelog
 
+## [6.3.1](https://github.com/toyamagu-2021/cache-s3/compare/v6.3.0...v6.3.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **terraform:** use the classic OIDC subject ([#40](https://github.com/toyamagu-2021/cache-s3/issues/40)) ([98a30ba](https://github.com/toyamagu-2021/cache-s3/commit/98a30ba9d61a2cb3b9006f9c12c43ab319e10556))
+
+## Changelog
+
 Release-please writes entries after 6.3.0. Earlier notes stay in RELEASES.md.
