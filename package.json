@@ -1,6 +1,6 @@
 {
   "name": "cache",
-  "version": "6.3.2",
+  "version": "6.3.3",
   "private": true,
   "description": "Cache dependencies and build outputs",
   "type": "module",
