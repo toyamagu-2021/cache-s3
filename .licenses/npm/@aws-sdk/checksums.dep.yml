@@ -1,6 +1,6 @@
 ---
 name: "@aws-sdk/checksums"
-version: 3.1002.6
+version: 3.1002.8
 type: npm
 summary: Checksum algorithms and flexible checksums middleware for the AWS SDK
 homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/checksums

@@ -1,6 +1,6 @@
 ---
 name: "@aws-sdk/nested-clients"
-version: 3.998.4
+version: 3.998.6
 type: npm
 summary: Nested clients for AWS SDK packages.
 homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages/nested-clients
