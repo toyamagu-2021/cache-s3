@@ -1,6 +1,6 @@
 ---
 name: "@aws-sdk/middleware-sdk-s3"
-version: 3.972.91
+version: 3.972.93
 type: npm
 summary:
 homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/middleware-sdk-s3
