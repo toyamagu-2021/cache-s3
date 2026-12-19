@@ -48,7 +48,7 @@
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "jest": "^30.5.2",
-    "nock": "^13.2.9",
+    "nock": "^15.0.7",
     "prettier": "^3.10.3",
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
